@@ -1,0 +1,983 @@
+/* ----------- FUENTES ----------- */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap');
+
+/* ----------- VARIABLES DE COLOR ----------- */
+:root {
+  --azul-principal: #89cff0;
+  --azul-secundario: #6bb6d9;
+  --morado-principal: #b39ddb;
+  --morado-secundario: #9b85c7;
+  --gris-texto: #4a4a4a;
+  --blanco: #ffffff;
+}
+
+/* ----------- ESTILOS GENERALES ----------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, var(--azul-principal), var(--morado-principal));
+  color: var(--gris-texto);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ----------- HEADER TALLER LUGO ----------- */
+.taller-header {
+  background: var(--blanco);
+  padding: 25px 20px;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.taller-header img {
+  width: 80px;
+  height: auto;
+  display: block;
+  margin: 0 auto 15px auto;
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--blanco);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.taller-header h1 {
+  font-size: 36px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 15px 0 10px 0;
+  background: linear-gradient(135deg, var(--azul-principal), var(--morado-principal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.taller-header .linea {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--azul-principal), var(--morado-principal));
+  margin: 12px auto;
+  border-radius: 2px;
+}
+
+.taller-header p {
+  font-size: 18px;
+  color: #777;
+  font-weight: 500;
+  margin: 10px 0 0 0;
+  letter-spacing: 1px;
+}
+
+/* ----------- LOGO (para otras páginas) ----------- */
+.logo, .logo-menu {
+  width: 80px;
+  height: auto;
+  margin: 15px auto 10px auto;
+  display: block;
+  border-radius: 12px;
+  background-color: var(--blanco);
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ----------- TÍTULOS ----------- */
+h1, h2, h3 {
+  text-align: center;
+  color: var(--gris-texto);
+  font-family: 'Comfortaa', cursive;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+h1 {
+  font-size: 36px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 28px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+/* Subtítulo (Accesorios .925) */
+header p,
+p {
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+/* ----------- CONTENEDORES ----------- */
+.login-contenedor,
+.menu-principal,
+.card-productos,
+.card-editar,
+.card-eliminar,
+.card-buscar,
+.contenedor {
+  background: var(--blanco);
+  padding: 50px 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  max-width: 1200px;
+  width: 90%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* ----------- BOTONES PRINCIPALES ----------- */
+button,
+.btn-azul-productos,
+.btn-rosa-productos,
+.btn-azul-editar,
+.btn-rosa-editar,
+.btn-azul-eliminar,
+.btn-rosa-eliminar,
+.btn-morado-eliminar,
+.btn-azul-buscar,
+.btn-rosa-buscar,
+.btn-limpiar-buscar,
+.btn-morado-editar,
+.btn-editar-tabla,
+.btn-eliminar-tabla {
+  background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario));
+  color: var(--blanco);
+  font-weight: 600;
+  font-size: 17px;
+  padding: 16px 30px;
+  border: none;
+  margin: 15px auto;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 350px;
+  display: block;
+  box-shadow: 0 6px 20px rgba(137, 207, 240, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before,
+.btn-azul-productos::before,
+.btn-rosa-productos::before,
+.btn-azul-editar::before,
+.btn-rosa-editar::before,
+.btn-azul-eliminar::before,
+.btn-rosa-eliminar::before,
+.btn-morado-eliminar::before,
+.btn-azul-buscar::before,
+.btn-rosa-buscar::before,
+.btn-limpiar-buscar::before,
+.btn-morado-editar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before,
+.btn-azul-productos:hover::before,
+.btn-rosa-productos:hover::before,
+.btn-azul-editar:hover::before,
+.btn-rosa-editar:hover::before,
+.btn-azul-eliminar:hover::before,
+.btn-rosa-eliminar:hover::before,
+.btn-morado-eliminar:hover::before,
+.btn-azul-buscar:hover::before,
+.btn-rosa-buscar:hover::before,
+.btn-limpiar-buscar:hover::before,
+.btn-morado-editar:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover,
+.btn-azul-productos:hover,
+.btn-azul-editar:hover,
+.btn-azul-eliminar:hover,
+.btn-azul-buscar:hover {
+  background: linear-gradient(135deg, var(--azul-secundario), var(--azul-principal));
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(137, 207, 240, 0.5);
+}
+
+/* Botones morados */
+.btn-rosa-productos,
+.btn-rosa-editar,
+.btn-rosa-eliminar,
+.btn-rosa-buscar,
+.btn-morado-eliminar,
+.btn-limpiar-buscar,
+.btn-morado-editar {
+  background: linear-gradient(135deg, var(--morado-principal), var(--morado-secundario));
+  box-shadow: 0 6px 20px rgba(179, 157, 219, 0.4);
+}
+
+.btn-rosa-productos:hover,
+.btn-rosa-editar:hover,
+.btn-rosa-eliminar:hover,
+.btn-rosa-buscar:hover,
+.btn-morado-eliminar:hover,
+.btn-limpiar-buscar:hover,
+.btn-morado-editar:hover {
+  background: linear-gradient(135deg, var(--morado-secundario), var(--morado-principal));
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(179, 157, 219, 0.5);
+}
+
+/* Botón tabla editar */
+.btn-editar-tabla {
+  background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario));
+  width: auto;
+  padding: 10px 20px;
+  font-size: 14px;
+  margin: 0;
+  border-radius: 20px;
+  text-transform: none;
+  letter-spacing: 0;
+  box-shadow: 0 4px 12px rgba(137, 207, 240, 0.3);
+}
+
+.btn-editar-tabla::before {
+  display: none;
+}
+
+/* Botón tabla eliminar */
+.btn-eliminar-tabla {
+  background: linear-gradient(135deg, var(--morado-principal), var(--morado-secundario));
+  width: auto;
+  padding: 10px 20px;
+  font-size: 14px;
+  margin: 0;
+  border-radius: 20px;
+  text-transform: none;
+  letter-spacing: 0;
+  box-shadow: 0 4px 12px rgba(179, 157, 219, 0.3);
+}
+
+.btn-eliminar-tabla::before {
+  display: none;
+}
+
+.btn-eliminar-tabla:hover {
+  background: linear-gradient(135deg, var(--morado-secundario), var(--morado-principal));
+  box-shadow: 0 6px 16px rgba(179, 157, 219, 0.4);
+}
+
+/* Botón salir */
+.salir {
+  background: linear-gradient(135deg, #e57373, #d32f2f);
+  color: var(--blanco);
+  box-shadow: 0 6px 20px rgba(229, 115, 115, 0.4);
+}
+
+.salir::before {
+  display: none;
+}
+
+.salir:hover {
+  background: linear-gradient(135deg, #d32f2f, #c62828);
+  box-shadow: 0 10px 25px rgba(229, 115, 115, 0.5);
+}
+
+/* ----------- INPUTS ----------- */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+.form-productos input,
+.form-editar input,
+.form-eliminar input,
+.form-buscar input,
+.form-editar-buscar input {
+  width: 100%;
+  padding: 15px 20px;
+  margin: 10px 0;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 17px;
+  transition: all 0.3s ease;
+  background: var(--blanco);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 10px rgba(137, 207, 240, 0.4);
+}
+
+.input-file-productos,
+.input-file-editar {
+  padding: 15px !important;
+  border: 2px dashed var(--azul-principal) !important;
+  background: #f0f8ff !important;
+  cursor: pointer;
+}
+
+.input-file-productos:hover,
+.input-file-editar:hover {
+  border-color: var(--azul-secundario) !important;
+  background: #e6f3ff !important;
+}
+
+/* ----------- LABELS ----------- */
+label {
+  display: block;
+  color: var(--gris-texto);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 15px 0 8px 0;
+  text-align: left;
+}
+
+.file-hint-productos,
+.file-hint-editar {
+  color: #888;
+  font-size: 14px;
+  margin-top: 5px;
+  display: block;
+}
+
+/* ----------- TABLAS ----------- */
+table,
+.tabla-eliminar,
+.tabla-buscar,
+.tabla-editar {
+  margin: 30px auto;
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--blanco);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+}
+
+th,
+.tabla-eliminar th,
+.tabla-buscar th,
+.tabla-editar th {
+  background: linear-gradient(135deg, var(--azul-principal), var(--morado-principal));
+  color: var(--blanco);
+  padding: 18px 15px;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td,
+.tabla-eliminar td,
+.tabla-buscar td,
+.tabla-editar td {
+  border: 1px solid #eee;
+  padding: 15px;
+  color: var(--gris-texto);
+  font-size: 15px;
+}
+
+.tabla-eliminar tbody tr:hover,
+.tabla-buscar tbody tr:hover,
+.tabla-editar tbody tr:hover {
+  background: #f5f9ff;
+}
+
+/* ----------- CONTENEDORES DE TABLA ----------- */
+.tabla-container-eliminar,
+.tabla-container-buscar,
+.tabla-container-editar {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 500px;
+  border-radius: 15px;
+  border: 1px solid #e5e7eb;
+}
+
+/* ----------- IMÁGENES EN TABLAS ----------- */
+.img-producto-eliminar,
+.img-producto-buscar,
+.img-producto-editar-tabla {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+}
+
+.sin-imagen-eliminar,
+.sin-imagen-buscar,
+.sin-imagen-editar-tabla {
+  display: inline-flex;
+  width: 70px;
+  height: 70px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ----------- FILAS DE INPUTS ----------- */
+.row-productos,
+.row-editar {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.row-productos > div,
+.row-editar > div {
+  flex: 1;
+}
+
+/* ----------- MENSAJES Y CONTADORES ----------- */
+.error-mensaje-editar {
+  background: #ffe0e0;
+  color: #c00;
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid #ffb3b3;
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+.contador-eliminar,
+.contador-buscar,
+.contador-editar {
+  color: #6b7280;
+  font-size: 16px;
+  margin: 15px 0;
+  font-weight: 500;
+}
+
+/* ----------- RESULTADOS ----------- */
+.resultados-eliminar,
+.resultados-buscar,
+.resultados-editar {
+  margin-top: 30px;
+}
+
+.sin-resultados-eliminar,
+.sin-resultados-buscar,
+.sin-resultados-editar {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.sin-resultados-eliminar p,
+.sin-resultados-buscar p,
+.sin-resultados-editar p {
+  font-size: 20px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+/* ----------- GRUPOS DE BOTONES ----------- */
+.buttons-productos,
+.buttons-editar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.buttons-eliminar,
+.buttons-buscar,
+.buttons-editar {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.buttons-eliminar button,
+.buttons-buscar button,
+.buttons-editar button {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ----------- FORMULARIOS ----------- */
+.form-productos,
+.form-editar,
+.form-eliminar,
+.form-buscar,
+.form-editar-buscar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.form-eliminar,
+.form-buscar,
+.form-editar-buscar {
+  padding-bottom: 30px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* ----------- IMAGEN ACTUAL ----------- */
+.imagen-actual-editar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  background: #f0f8ff;
+  border-radius: 15px;
+  border: 2px solid var(--azul-principal);
+}
+
+.imagen-actual-editar img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--blanco);
+  padding: 15px;
+}
+
+/* ----------- SCROLLBAR ----------- */
+.tabla-container-eliminar::-webkit-scrollbar,
+.tabla-container-buscar::-webkit-scrollbar,
+.tabla-container-editar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.tabla-container-eliminar::-webkit-scrollbar-track,
+.tabla-container-buscar::-webkit-scrollbar-track,
+.tabla-container-editar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.tabla-container-eliminar::-webkit-scrollbar-thumb,
+.tabla-container-buscar::-webkit-scrollbar-thumb,
+.tabla-container-editar::-webkit-scrollbar-thumb {
+  background: var(--azul-principal);
+  border-radius: 10px;
+}
+
+.tabla-container-eliminar::-webkit-scrollbar-thumb:hover,
+.tabla-container-buscar::-webkit-scrollbar-thumb:hover,
+.tabla-container-editar::-webkit-scrollbar-thumb:hover {
+  background: var(--azul-secundario);
+}
+
+/* ----------- RESPONSIVE ----------- */
+@media (max-width: 768px) {
+  .taller-header img {
+    width: 70px;
+  }
+
+  .taller-header h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .taller-header p {
+    font-size: 16px;
+  }
+
+  .taller-header .linea {
+    width: 100px;
+  }
+
+  .logo, .logo-menu {
+    width: 70px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  button,
+  .btn-azul-productos,
+  .btn-rosa-productos,
+  .btn-azul-editar,
+  .btn-rosa-editar {
+    width: 100%;
+    font-size: 16px;
+    padding: 14px 25px;
+  }
+
+  .buttons-eliminar,
+  .buttons-buscar,
+  .buttons-editar {
+    flex-direction: column;
+  }
+
+  .buttons-eliminar button,
+  .buttons-buscar button,
+  .buttons-editar button {
+    width: 100%;
+  }
+
+  .row-productos,
+  .row-editar {
+    flex-direction: column;
+  }
+
+  table,
+  .tabla-eliminar,
+  .tabla-buscar,
+  .tabla-editar {
+    font-size: 13px;
+  }
+
+  th,
+  .tabla-eliminar th,
+  .tabla-buscar th,
+  .tabla-editar th {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  td,
+  .tabla-eliminar td,
+  .tabla-buscar td,
+  .tabla-editar td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .img-producto-eliminar,
+  .img-producto-buscar,
+  .img-producto-editar-tabla {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ----------- MODAL DE SALDO INICIAL ----------- */
+.modal-saldo {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-saldo.activo {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-contenido {
+  background: var(--blanco);
+  padding: 45px 40px;
+  border-radius: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: slideUp 0.4s ease;
+  position: relative;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-contenido h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, var(--azul-principal), var(--morado-principal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.modal-contenido p {
+  font-size: 17px;
+  color: #666;
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+.modal-contenido form {
+  margin-top: 25px;
+}
+
+.modal-contenido input[type="number"] {
+  width: 100%;
+  padding: 18px 20px;
+  margin: 15px 0;
+  border: 2px solid #ddd;
+  border-radius: 15px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20px;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+.modal-contenido input[type="number"]:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 15px rgba(137, 207, 240, 0.4);
+  background: var(--blanco);
+  transform: scale(1.02);
+}
+
+/* Estilos para información de sesión */
+.bienvenida {
+  font-size: 22px !important;
+  color: var(--gris-texto) !important;
+  font-weight: 700 !important;
+  margin: 20px 0 10px 0 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.info-sesion {
+  font-size: 16px !important;
+  color: #777 !important;
+  font-weight: 500 !important;
+  margin: 5px 0 20px 0 !important;
+  background: var(--blanco);
+  padding: 10px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive para modal */
+@media (max-width: 768px) {
+  .modal-contenido {
+    padding: 35px 25px;
+    max-width: 90%;
+  }
+
+  .modal-contenido h2 {
+    font-size: 26px;
+  }
+
+  .modal-contenido p {
+    font-size: 15px;
+  }
+
+  .modal-contenido input[type="number"] {
+    font-size: 18px;
+    padding: 15px;
+  }
+
+  .bienvenida {
+    font-size: 20px !important;
+  }
+
+  .info-sesion {
+    font-size: 14px !important;
+    padding: 8px 15px;
+  }
+
+  /* ================================================= */
+/* === MODAL DE CONFIRMACIÓN DE ELIMINACIÓN (NUEVO) === */
+/* ================================================= */
+
+.modal-confirmacion {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-confirmacion.activo {
+    display: flex;
+}
+
+.modal-contenido-confirmacion {
+    background: var(--blanco);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.4s ease;
+    position: relative;
+}
+
+.modal-contenido-confirmacion .titulo-busqueda {
+    font-family: 'Comfortaa', cursive;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--gris-texto);
+    margin-top: 0;
+}
+
+.modal-contenido-confirmacion .mensaje-confirmacion {
+    font-size: 18px;
+    color: #666;
+    margin: 25px 0 35px 0;
+    font-weight: 500;
+}
+
+/* --- ESTILOS DE BOTONES DENTRO DEL MODAL DE CONFIRMACION --- */
+
+.buttons-confirmacion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Botón Destacado "SÍ, ELIMINAR DEFINITIVAMENTE" (Rojo Fuerte) */
+.btn-rojo-definitivo {
+    background: linear-gradient(135deg, #d32f2f, #c62828); /* Rojo oscuro y potente */
+    color: var(--blanco);
+    font-weight: 700; /* Más audaz */
+    font-size: 18px;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-shadow: 0 8px 25px rgba(211, 47, 47, 0.5); /* Sombra roja grande */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-rojo-definitivo:hover {
+    background: linear-gradient(135deg, #c62828, #b71c1c);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(211, 47, 47, 0.6);
+}
+
+/* Botón Azul Limpio (Para Cancelar) */
+.btn-limpio-azul {
+    background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario));
+    color: var(--blanco);
+    font-weight: 600;
+    font-size: 17px;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(137, 207, 240, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-limpio-azul:hover {
+    background: linear-gradient(135deg, var(--azul-secundario), var(--azul-principal));
+    box-shadow: 0 10px 25px rgba(137, 207, 240, 0.5);
+    transform: translateY(-4px);
+}
+
+/* Botón Rojo Limpio (Para Regresar/Acción Secundaria) */
+.btn-limpio-rojo {
+    background: linear-gradient(135deg, #e57373, #d32f2f);
+    color: var(--blanco);
+    font-weight: 600;
+    font-size: 17px;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(229, 115, 115, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-limpio-rojo:hover {
+    background: linear-gradient(135deg, #d32f2f, #c62828);
+    box-shadow: 0 10px 25px rgba(229, 115, 115, 0.5);
+    transform: translateY(-4px);
+}
+
+/* Asegurarse de que el efecto de brillo interno (::before) NO se aplique a los botones dentro de este modal */
+.modal-contenido-confirmacion button::before {
+    content: none !important;
+}
+
+/* Responsive para modal de confirmación */
+@media (max-width: 768px) {
+    .modal-contenido-confirmacion {
+        padding: 35px 25px;
+        max-width: 90%;
+    }
+
+    .modal-contenido-confirmacion .titulo-busqueda {
+        font-size: 22px;
+    }
+
+    .modal-contenido-confirmacion .mensaje-confirmacion {
+        font-size: 16px;
+    }
+
+    .btn-rojo-definitivo,
+    .btn-limpio-azul,
+    .btn-limpio-rojo {
+        font-size: 16px;
+        padding: 14px 25px;
+    }
+  }
+}
